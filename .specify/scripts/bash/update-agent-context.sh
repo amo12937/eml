@@ -257,9 +257,9 @@ get_project_structure() {
     local project_type="$1"
     
     if [[ "$project_type" == *"web"* ]]; then
-        echo "backend/\\nfrontend/\\ntests/"
+        echo "frontend/src/\\nfrontend/src/**/**/*.test.ts (colocated)\\nbackend/ (if needed by feature)"
     else
-        echo "src/\\ntests/"
+        echo "src/\\nsrc/**/**/*.test.ts (colocated)"
     fi
 }
 
@@ -274,7 +274,7 @@ get_commands_for_language() {
             echo "cargo test && cargo clippy"
             ;;
         *"JavaScript"*|*"TypeScript"*)
-            echo "npm test && npm run lint"
+            echo "npm run biome:check && npm test -- --coverage"
             ;;
         *)
             echo "# Add commands for $lang"

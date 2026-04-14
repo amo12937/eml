@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+:root {
+  color: #101828;
+  background: radial-gradient(
+      circle at top,
+      rgba(245, 158, 11, 0.18),
+      transparent 28%
+    ), linear-gradient(180deg, #fffaf0 0%, #fff6e5 46%, #f7efe2 100%);
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
