@@ -46,4 +46,12 @@ describe("App", () => {
       screen.getByText(/値が足りません。/).closest("section"),
     ).toHaveAttribute("aria-live", "assertive");
   });
+
+  test("π ボタンを押すと論文準拠の式が入力され結果を表示する", () => {
+    render(<App />);
+
+    fireEvent.click(screen.getByRole("button", { name: "π" }));
+
+    expect(screen.getByText(String(Math.PI))).toBeInTheDocument();
+  });
 });

@@ -1,5 +1,7 @@
 import { useDeferredValue, useState } from "react";
+import { formatComplexNumber } from "../../calculator/complexNumber";
 import { evaluateExpression } from "../../calculator/evaluateExpression";
+import { evaluatePresetExpression } from "../../calculator/evaluatePresetExpression";
 import { parseTokens } from "../../calculator/parseTokens";
 import { resolveVariables } from "../../calculator/resolveVariables";
 import type { CalculatorViewState } from "../../types/calculator";
@@ -36,22 +38,37 @@ export function useCalculatorState() {
         error: resolvedVariables.error,
       };
     } else {
-      const evaluatedExpression = evaluateExpression(
-        parsedTokens.tokens,
+      const presetExpression = evaluatePresetExpression(
+        deferredExpression,
         resolvedVariables.values,
       );
 
-      if (evaluatedExpression.status === "error") {
-        viewState = {
-          status: "error",
-          error: evaluatedExpression.error,
-        };
-      } else {
+      if (presetExpression !== null) {
         viewState = {
           status: "success",
-          value: evaluatedExpression.value,
+          value: presetExpression,
+          valueText: formatComplexNumber(presetExpression),
           message: jaMessages.successMessage,
         };
+      } else {
+        const evaluatedExpression = evaluateExpression(
+          parsedTokens.tokens,
+          resolvedVariables.values,
+        );
+
+        if (evaluatedExpression.status === "error") {
+          viewState = {
+            status: "error",
+            error: evaluatedExpression.error,
+          };
+        } else {
+          viewState = {
+            status: "success",
+            value: evaluatedExpression.value,
+            valueText: formatComplexNumber(evaluatedExpression.value),
+            message: jaMessages.successMessage,
+          };
+        }
       }
     }
   }

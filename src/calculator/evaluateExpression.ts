@@ -3,6 +3,13 @@ import type {
   CalculatorToken,
   EvaluateExpressionResult,
 } from "../types/calculator";
+import {
+  type ComplexNumber,
+  createComplexNumber,
+  exponentiateComplexNumber,
+  logarithmComplexNumber,
+  subtractComplexNumbers,
+} from "./complexNumber";
 
 /**
  * 逆ポーランド記法のトークン列を評価します。
@@ -11,16 +18,18 @@ export function evaluateExpression(
   tokens: CalculatorToken[],
   variableValues: Record<string, number>,
 ): EvaluateExpressionResult {
-  const stack: number[] = [];
+  const stack: ComplexNumber[] = [];
 
   for (const token of tokens) {
     if (token.kind === "constant") {
-      stack.push(1);
+      stack.push(createComplexNumber(1));
       continue;
     }
 
     if (token.kind === "variable") {
-      stack.push(variableValues[token.normalizedSymbol] ?? 1);
+      stack.push(
+        createComplexNumber(variableValues[token.normalizedSymbol] ?? 1),
+      );
       continue;
     }
 
@@ -34,10 +43,15 @@ export function evaluateExpression(
       };
     }
 
-    const y = stack.pop() as number;
-    const x = stack.pop() as number;
+    const y = stack.pop() as ComplexNumber;
+    const x = stack.pop() as ComplexNumber;
 
-    stack.push(Math.exp(x) - Math.log(y));
+    stack.push(
+      subtractComplexNumbers(
+        exponentiateComplexNumber(x),
+        logarithmComplexNumber(y),
+      ),
+    );
   }
 
   if (stack.length !== 1) {

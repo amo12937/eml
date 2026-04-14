@@ -1,4 +1,5 @@
 import { jaMessages } from "../messages/ja";
+import { PresetButtons } from "./PresetButtons";
 
 type ExpressionFormProps = {
   value: string;
@@ -27,6 +28,7 @@ export function ExpressionForm({ value, onChange }: ExpressionFormProps) {
       <p className="text-sm text-stone-600" id="expression-help">
         予約語は 1 と e です。変数は e を除く 1 文字英字のみ使えます。
       </p>
+      <PresetButtons onSelect={onChange} />
     </div>
   );
 }

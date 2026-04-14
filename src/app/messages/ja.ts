@@ -4,6 +4,7 @@ export const jaMessages = {
     "予約語 1 と e、そして 1 文字変数を空白区切りで入力すると結果を評価します。",
   expressionLabel: "式",
   expressionPlaceholder: "例: 1 1 e または x 1 e",
+  presetHeading: "プリセット",
   variablesHeading: "変数の値",
   resultHeading: "計算結果",
   idleMessage: "式を入力すると結果をここに表示します。",

@@ -21,7 +21,11 @@ describe("ResultPanel", () => {
       <ResultPanel
         viewState={{
           status: "success",
-          value: Math.E,
+          value: {
+            real: Math.E,
+            imaginary: 0,
+          },
+          valueText: String(Math.E),
           message: "式を評価しました。",
         }}
       />,

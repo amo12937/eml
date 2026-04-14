@@ -18,7 +18,11 @@ describe("useCalculatorState", () => {
 
     expect(result.current.viewState).toMatchObject({
       status: "success",
-      value: Math.E,
+      value: {
+        real: Math.E,
+        imaginary: 0,
+      },
+      valueText: String(Math.E),
     });
   });
 
@@ -42,7 +46,11 @@ describe("useCalculatorState", () => {
 
     expect(result.current.viewState).toMatchObject({
       status: "success",
-      value: Math.exp(2),
+      value: {
+        real: Math.exp(2),
+        imaginary: 0,
+      },
+      valueText: String(Math.exp(2)),
     });
   });
 

@@ -17,9 +17,12 @@ describe("evaluateExpression", () => {
       {},
     );
 
-    expect(result).toEqual({
+    expect(result).toMatchObject({
       status: "success",
-      value: Math.E,
+      value: {
+        real: Math.E,
+        imaginary: 0,
+      },
     });
   });
 
@@ -33,9 +36,12 @@ describe("evaluateExpression", () => {
       { x: 2 },
     );
 
-    expect(result).toEqual({
+    expect(result).toMatchObject({
       status: "success",
-      value: Math.exp(2),
+      value: {
+        real: Math.exp(2),
+        imaginary: 0,
+      },
     });
   });
 
@@ -49,9 +55,12 @@ describe("evaluateExpression", () => {
       {},
     );
 
-    expect(result).toEqual({
+    expect(result).toMatchObject({
       status: "success",
-      value: Math.E,
+      value: {
+        real: Math.E,
+        imaginary: 0,
+      },
     });
   });
 

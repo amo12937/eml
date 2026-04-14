@@ -1,3 +1,5 @@
+import type { ComplexNumber } from "../calculator/complexNumber";
+
 export const calculatorStatuses = ["idle", "success", "error"] as const;
 
 export const calculatorErrorCodes = [
@@ -65,7 +67,7 @@ export type ResolveVariablesResult =
 export type EvaluateExpressionResult =
   | {
       status: "success";
-      value: number;
+      value: ComplexNumber;
     }
   | {
       status: "error";
@@ -79,7 +81,8 @@ export type CalculatorViewState =
     }
   | {
       status: "success";
-      value: number;
+      value: ComplexNumber;
+      valueText: string;
       message: string;
     }
   | {
