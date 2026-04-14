@@ -1,0 +1,6 @@
+#!/usr/bin/env sh
+set -e
+
+npm run biome:write
+npm run biome:check
+npm test -- --coverage

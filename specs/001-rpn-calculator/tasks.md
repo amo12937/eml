@@ -26,12 +26,12 @@ AAA、1 テスト 1 アサーション、外部依存のモック、カバレッ
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create frontend project baseline files in package.json, tsconfig.json, vite.config.ts, index.html
-- [ ] T002 Create application entry files in src/main.tsx, src/app/App.tsx, src/styles/index.css
-- [ ] T003 [P] Configure Biome and TypeScript settings in biome.json and tsconfig.json
-- [ ] T004 Configure Tailwind CSS integration in package.json and src/styles/index.css
-- [ ] T005 Configure Vitest and React Testing Library in vite.config.ts and src/test/setup.ts
-- [ ] T006 Configure husky pre-commit checks in .husky/pre-commit and package.json
+- [X] T001 Create frontend project baseline files in package.json, tsconfig.json, vite.config.ts, index.html
+- [X] T002 Create application entry files in src/main.tsx, src/app/App.tsx, src/styles/index.css
+- [X] T003 [P] Configure Biome and TypeScript settings in biome.json and tsconfig.json
+- [X] T004 Configure Tailwind CSS integration in package.json and src/styles/index.css
+- [X] T005 Configure Vitest and React Testing Library in vite.config.ts and src/test/setup.ts
+- [X] T006 Configure husky pre-commit checks in .husky/pre-commit and package.json
 
 ---
 
@@ -41,12 +41,12 @@ AAA、1 テスト 1 アサーション、外部依存のモック、カバレッ
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T007 Create shared calculator type definitions in src/types/calculator.ts
-- [ ] T008 [P] Define reserved token constants and parsing helpers in src/constants/tokens.ts
-- [ ] T009 [P] Create Japanese UI message catalog in src/app/messages/ja.ts
-- [ ] T010 [P] Create calculator state hook skeleton in src/app/hooks/useCalculatorState.ts
-- [ ] T011 Create shared accessibility and layout shell in src/app/App.tsx and src/styles/index.css
-- [ ] T012 Create coverage and test scripts for 100% enforcement in package.json
+- [X] T007 Create shared calculator type definitions in src/types/calculator.ts
+- [X] T008 [P] Define reserved token constants and parsing helpers in src/constants/tokens.ts
+- [X] T009 [P] Create Japanese UI message catalog in src/app/messages/ja.ts
+- [X] T010 [P] Create calculator state hook skeleton in src/app/hooks/useCalculatorState.ts
+- [X] T011 Create shared accessibility and layout shell in src/app/App.tsx and src/styles/index.css
+- [X] T012 Create coverage and test scripts for 100% enforcement in package.json
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -62,19 +62,19 @@ AAA、1 テスト 1 アサーション、外部依存のモック、カバレッ
 
 > **NOTE: 先にテストを書き、失敗を確認してから実装する**
 
-- [ ] T013 [P] [US1] Add token parsing tests for constants and operators in src/calculator/parseTokens.test.ts
-- [ ] T014 [P] [US1] Add stack evaluation tests for valid fixed-token expressions in src/calculator/evaluateExpression.test.ts
-- [ ] T015 [P] [US1] Add result panel success rendering tests in src/app/components/ResultPanel.test.ts
-- [ ] T016 [P] [US1] Add calculator state success flow tests in src/app/hooks/useCalculatorState.test.ts
+- [X] T013 [P] [US1] Add token parsing tests for constants and operators in src/calculator/parseTokens.test.ts
+- [X] T014 [P] [US1] Add stack evaluation tests for valid fixed-token expressions in src/calculator/evaluateExpression.test.ts
+- [X] T015 [P] [US1] Add result panel success rendering tests in src/app/components/ResultPanel.test.ts
+- [X] T016 [P] [US1] Add calculator state success flow tests in src/app/hooks/useCalculatorState.test.ts
 
 ### Implementation for User Story 1
 
-- [ ] T017 [P] [US1] Implement token parsing for `1` and `e`/`E` in src/calculator/parseTokens.ts
-- [ ] T018 [P] [US1] Implement stack evaluation for constant and operator tokens in src/calculator/evaluateExpression.ts
-- [ ] T019 [US1] Implement success-state orchestration for fixed-token expressions in src/app/hooks/useCalculatorState.ts
-- [ ] T020 [P] [US1] Implement expression input form in src/app/components/ExpressionForm.tsx
-- [ ] T021 [P] [US1] Implement result display component in src/app/components/ResultPanel.tsx
-- [ ] T022 [US1] Wire expression form, result panel, and app shell in src/app/App.tsx
+- [X] T017 [P] [US1] Implement token parsing for `1` and `e`/`E` in src/calculator/parseTokens.ts
+- [X] T018 [P] [US1] Implement stack evaluation for constant and operator tokens in src/calculator/evaluateExpression.ts
+- [X] T019 [US1] Implement success-state orchestration for fixed-token expressions in src/app/hooks/useCalculatorState.ts
+- [X] T020 [P] [US1] Implement expression input form in src/app/components/ExpressionForm.tsx
+- [X] T021 [P] [US1] Implement result display component in src/app/components/ResultPanel.tsx
+- [X] T022 [US1] Wire expression form, result panel, and app shell in src/app/App.tsx
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -88,19 +88,19 @@ AAA、1 テスト 1 アサーション、外部依存のモック、カバレッ
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T023 [P] [US2] Add variable extraction and normalization tests in src/calculator/parseTokens.test.ts
-- [ ] T024 [P] [US2] Add variable resolution tests for default and explicit values in src/calculator/resolveVariables.test.ts
-- [ ] T025 [P] [US2] Add variable input rendering and update tests in src/app/components/VariableInputs.test.ts
-- [ ] T026 [P] [US2] Add calculator state variable re-evaluation tests in src/app/hooks/useCalculatorState.test.ts
+- [X] T023 [P] [US2] Add variable extraction and normalization tests in src/calculator/parseTokens.test.ts
+- [X] T024 [P] [US2] Add variable resolution tests for default and explicit values in src/calculator/resolveVariables.test.ts
+- [X] T025 [P] [US2] Add variable input rendering and update tests in src/app/components/VariableInputs.test.ts
+- [X] T026 [P] [US2] Add calculator state variable re-evaluation tests in src/app/hooks/useCalculatorState.test.ts
 
 ### Implementation for User Story 2
 
-- [ ] T027 [P] [US2] Implement variable token parsing and deduplication in src/calculator/parseTokens.ts
-- [ ] T028 [P] [US2] Implement variable value resolution with default value 1 in src/calculator/resolveVariables.ts
-- [ ] T029 [US2] Extend stack evaluation to consume resolved variable values in src/calculator/evaluateExpression.ts
-- [ ] T030 [P] [US2] Implement variable input component in src/app/components/VariableInputs.tsx
-- [ ] T031 [US2] Extend calculator state hook to derive variables and trigger re-evaluation in src/app/hooks/useCalculatorState.ts
-- [ ] T032 [US2] Integrate variable inputs into the application shell in src/app/App.tsx
+- [X] T027 [P] [US2] Implement variable token parsing and deduplication in src/calculator/parseTokens.ts
+- [X] T028 [P] [US2] Implement variable value resolution with default value 1 in src/calculator/resolveVariables.ts
+- [X] T029 [US2] Extend stack evaluation to consume resolved variable values in src/calculator/evaluateExpression.ts
+- [X] T030 [P] [US2] Implement variable input component in src/app/components/VariableInputs.tsx
+- [X] T031 [US2] Extend calculator state hook to derive variables and trigger re-evaluation in src/app/hooks/useCalculatorState.ts
+- [X] T032 [US2] Integrate variable inputs into the application shell in src/app/App.tsx
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -114,19 +114,19 @@ AAA、1 テスト 1 アサーション、外部依存のモック、カバレッ
 
 ### Tests for User Story 3 ⚠️
 
-- [ ] T033 [P] [US3] Add invalid token and unfinished expression tests in src/calculator/parseTokens.test.ts and src/calculator/evaluateExpression.test.ts
-- [ ] T034 [P] [US3] Add invalid variable input tests in src/calculator/resolveVariables.test.ts
-- [ ] T035 [P] [US3] Add error-state rendering tests in src/app/components/ResultPanel.test.ts
-- [ ] T036 [P] [US3] Add accessibility announcement tests for error feedback in src/app/App.test.ts
+- [X] T033 [P] [US3] Add invalid token and unfinished expression tests in src/calculator/parseTokens.test.ts and src/calculator/evaluateExpression.test.ts
+- [X] T034 [P] [US3] Add invalid variable input tests in src/calculator/resolveVariables.test.ts
+- [X] T035 [P] [US3] Add error-state rendering tests in src/app/components/ResultPanel.test.ts
+- [X] T036 [P] [US3] Add accessibility announcement tests for error feedback in src/app/App.test.ts
 
 ### Implementation for User Story 3
 
-- [ ] T037 [P] [US3] Implement invalid token detection and normalized error mapping in src/calculator/parseTokens.ts
-- [ ] T038 [P] [US3] Implement stack-underflow and unfinished-expression errors in src/calculator/evaluateExpression.ts
-- [ ] T039 [P] [US3] Implement invalid variable input handling in src/calculator/resolveVariables.ts
-- [ ] T040 [US3] Extend calculator state hook to return user-facing error states in src/app/hooks/useCalculatorState.ts
-- [ ] T041 [P] [US3] Extend result panel to render Japanese error feedback and live-region output in src/app/components/ResultPanel.tsx
-- [ ] T042 [US3] Finalize accessible labels and state switching in src/app/App.tsx and src/app/components/ExpressionForm.tsx
+- [X] T037 [P] [US3] Implement invalid token detection and normalized error mapping in src/calculator/parseTokens.ts
+- [X] T038 [P] [US3] Implement stack-underflow and unfinished-expression errors in src/calculator/evaluateExpression.ts
+- [X] T039 [P] [US3] Implement invalid variable input handling in src/calculator/resolveVariables.ts
+- [X] T040 [US3] Extend calculator state hook to return user-facing error states in src/app/hooks/useCalculatorState.ts
+- [X] T041 [P] [US3] Extend result panel to render Japanese error feedback and live-region output in src/app/components/ResultPanel.tsx
+- [X] T042 [US3] Finalize accessible labels and state switching in src/app/App.tsx and src/app/components/ExpressionForm.tsx
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -136,12 +136,12 @@ AAA、1 テスト 1 アサーション、外部依存のモック、カバレッ
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] T043 [P] Update feature quickstart verification steps in specs/001-rpn-calculator/quickstart.md
-- [ ] T044 Run code cleanup and responsibility refactors in src/app/App.tsx and src/app/hooks/useCalculatorState.ts
-- [ ] T045 Optimize render behavior and state updates in src/app/hooks/useCalculatorState.ts and src/app/components/VariableInputs.tsx
-- [ ] T046 [P] Add any missing branch-coverage tests to reach 100% in src/**/*.test.ts
-- [ ] T047 Verify husky pre-commit and biome commands in .husky/pre-commit and package.json
-- [ ] T048 Run quickstart.md validation and record any corrections in specs/001-rpn-calculator/quickstart.md
+- [X] T043 [P] Update feature quickstart verification steps in specs/001-rpn-calculator/quickstart.md
+- [X] T044 Run code cleanup and responsibility refactors in src/app/App.tsx and src/app/hooks/useCalculatorState.ts
+- [X] T045 Optimize render behavior and state updates in src/app/hooks/useCalculatorState.ts and src/app/components/VariableInputs.tsx
+- [X] T046 [P] Add any missing branch-coverage tests to reach 100% in src/**/*.test.ts
+- [X] T047 Verify husky pre-commit and biome commands in .husky/pre-commit and package.json
+- [X] T048 Run quickstart.md validation and record any corrections in specs/001-rpn-calculator/quickstart.md
 
 ---
 
