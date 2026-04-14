@@ -1,4 +1,4 @@
-# Specification Quality Checklist: 逆ポーランド記法計算機
+# Specification Quality Checklist: EML計算機
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning
 **Created**: 2026-04-14

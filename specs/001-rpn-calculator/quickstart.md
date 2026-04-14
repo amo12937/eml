@@ -1,4 +1,4 @@
-# Quickstart: 逆ポーランド記法計算機
+# Quickstart: EML計算機
 
 ## 1. セットアップ
 

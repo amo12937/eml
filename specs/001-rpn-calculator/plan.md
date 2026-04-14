@@ -1,4 +1,4 @@
-# Implementation Plan: 逆ポーランド記法計算機
+# Implementation Plan: EML計算機
 
 **Branch**: `001-rpn-calculator` | **Date**: 2026-04-14 | **Spec**: [/Volumes/amoSSD/root/work/me/2026/0414-eml/eml/specs/001-rpn-calculator/spec.md](/Volumes/amoSSD/root/work/me/2026/0414-eml/eml/specs/001-rpn-calculator/spec.md)
 **Input**: Feature specification from `/specs/001-rpn-calculator/spec.md`

@@ -1,4 +1,4 @@
-# UI Contract: 逆ポーランド記法計算機
+# UI Contract: EML計算機
 
 ## 目的
 

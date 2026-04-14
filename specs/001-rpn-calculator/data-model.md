@@ -1,4 +1,4 @@
-# Data Model: 逆ポーランド記法計算機
+# Data Model: EML計算機
 
 ## 1. 式入力
 

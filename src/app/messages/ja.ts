@@ -1,5 +1,5 @@
 export const jaMessages = {
-  title: "逆ポーランド記法計算機",
+  title: "EML計算機",
   description:
     "予約語 1 と e、そして 1 文字変数を空白区切りで入力すると結果を評価します。",
   expressionLabel: "式",

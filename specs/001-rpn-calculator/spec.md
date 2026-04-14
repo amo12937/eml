@@ -1,4 +1,4 @@
-# Feature Specification: 逆ポーランド記法計算機
+# Feature Specification: EML計算機
 
 **Feature Branch**: `[001-rpn-calculator]`  
 **Created**: 2026-04-14  

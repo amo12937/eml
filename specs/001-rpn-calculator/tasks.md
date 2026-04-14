@@ -1,4 +1,4 @@
-# Tasks: 逆ポーランド記法計算機
+# Tasks: EML計算機
 
 **Input**: Design documents from `/specs/001-rpn-calculator/`
 **Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/

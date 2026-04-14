@@ -1,4 +1,4 @@
-# Research: 逆ポーランド記法計算機
+# Research: EML計算機
 
 ## Decision 1: 単一フロントエンド Web アプリとして構成する
 
