@@ -274,7 +274,7 @@ get_commands_for_language() {
             echo "cargo test && cargo clippy"
             ;;
         *"JavaScript"*|*"TypeScript"*)
-            echo "npm test && npm run lint"
+            echo "npm run biome:check && npm test -- --coverage"
             ;;
         *)
             echo "# Add commands for $lang"

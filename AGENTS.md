@@ -20,15 +20,13 @@ src/
 
 ## Commands
 
-npm test && npm run lint
+npm run biome:check && npm test -- --coverage
 
 ## Code Style
 
 TypeScript 5.x: Follow standard conventions
 
 ## Recent Changes
-- 001-rpn-calculator: Added TypeScript 5.x + React 19, React DOM 19, Tailwind CSS 4, Vitest, React Testing Library
-
 - 001-rpn-calculator: Added TypeScript 5.x + React 19, React DOM 19, Tailwind CSS 4, Vitest, React Testing Library
 
 <!-- MANUAL ADDITIONS START -->
