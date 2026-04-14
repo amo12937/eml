@@ -46,6 +46,7 @@ export function VariableInputs({
                 onInput={(event) =>
                   onChange(name, (event.target as HTMLInputElement).value)
                 }
+                placeholder="1"
                 type="text"
                 value={variableInputs[name] ?? ""}
               />

@@ -27,6 +27,18 @@ describe("VariableInputs", () => {
     expect(getByLabelText("変数 x")).toHaveValue("2");
   });
 
+  test("変数入力欄に既定値 1 の placeholder を表示する", () => {
+    const { getByPlaceholderText } = render(
+      <VariableInputs
+        onChange={vi.fn()}
+        variableInputs={{ x: "" }}
+        variableNames={["x"]}
+      />,
+    );
+
+    expect(getByPlaceholderText("1")).toBeInTheDocument();
+  });
+
   test("入力変更を変数名付きで親へ通知する", () => {
     const handleChange = vi.fn();
 
