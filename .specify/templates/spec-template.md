@@ -74,6 +74,8 @@
 
 - What happens when [boundary condition]?
 - How does system handle [error scenario]?
+- 画面幅や入力手段が変わっても、同じ情報と操作結果を提示できるか？
+- ローディング、成功、失敗、入力不正時に、利用者が状態を判別できるか？
 
 ## Requirements *(mandatory)*
 
@@ -95,6 +97,37 @@
 - **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
 - **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
 
+### Language & Localization Requirements *(mandatory)*
+
+- **LR-001**: ドキュメント、コード内コメント、テスト名、コミットメッセージは MUST 日本語で記述する。
+- **LR-002**: アプリケーション表示文言は MUST 日本語を基準とし、将来の他言語対応が可能な構造で管理する。
+
+### Quality & Test Requirements *(mandatory)*
+
+- **QR-001**: すべての条件分岐に対して MUST ユニットテストを作成する。
+- **QR-002**: すべてのテストは MUST AAA パターンに従う。
+- **QR-003**: 各テストは MUST 1 つの振る舞いのみを検証し、1 テスト 1 アサーションを守る。
+- **QR-004**: テストファイルは MUST プロダクトコードと同じディレクトリに配置し、
+  `*.ts` に対して `*.test.ts` を用いる。
+- **QR-005**: テストは MUST 独立し、実行順序に依存せず、外部依存をモックする。
+- **QR-006**: テストカバレッジは MUST 100% とする。
+- **QR-007**: `husky` の `pre-commit` で `biome check`、自動修正、テスト通過、
+  カバレッジ 100% 確認を強制する。
+
+### User Experience & Accessibility Requirements *(mandatory)*
+
+- **UX-001**: UI パターンとナビゲーションは MUST 一貫しており、予測可能である。
+- **UX-002**: 対象デバイス間で表示される情報は MUST 同一である。
+- **UX-003**: ユーザー操作に対して MUST 明確なフィードバックを提供する。
+- **UX-004**: アクセシビリティは MUST 最低でも WCAG 2.1 AA を満たす。
+
+### Performance Requirements *(mandatory)*
+
+- **PR-001**: 各種リソースやデータのロード時間は MUST 1 秒未満とする。
+- **PR-002**: 通常操作時の描画は MUST 60FPS を下回らない。
+- **PR-003**: データ取得を伴う機能は MUST 効率的な取得戦略を備える。
+- **PR-004**: 実装は MUST メモリリーク防止とメモリ使用量最適化を考慮する。
+
 ### Key Entities *(include if feature involves data)*
 
 - **[Entity 1]**: [What it represents, key attributes without implementation]
@@ -113,6 +146,8 @@
 - **SC-002**: [Measurable metric, e.g., "System handles 1000 concurrent users without degradation"]
 - **SC-003**: [User satisfaction metric, e.g., "90% of users successfully complete primary task on first attempt"]
 - **SC-004**: [Business metric, e.g., "Reduce support tickets related to [X] by 50%"]
+- **SC-005**: すべての必須テストが通過し、カバレッジ 100% を維持する。
+- **SC-006**: 主要操作で利用者が状態変化を即時に認識できる。
 
 ## Assumptions
 

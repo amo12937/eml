@@ -1,50 +1,98 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+- Version change: template -> 1.0.0
+- Modified principles:
+  - Template Principle 1 -> I. 日本語運用と国際化前提
+  - Template Principle 2 -> II. TypeScript/React 命名規約と単一責務
+  - Template Principle 3 -> III. テスト完全性第一（NON-NEGOTIABLE）
+  - Template Principle 4 -> IV. 一貫した利用体験とアクセシビリティ
+  - Template Principle 5 -> V. 体感性能と実行時健全性
+- Added sections:
+  - 技術・実装標準
+  - 開発ワークフローと品質ゲート
+- Removed sections:
+  - なし
+- Templates requiring updates:
+  - ✅ updated .specify/templates/plan-template.md
+  - ✅ updated .specify/templates/spec-template.md
+  - ✅ updated .specify/templates/tasks-template.md
+  - ✅ verified no update needed .specify/extensions/git/commands/*.md
+- Follow-up TODOs:
+  - なし
+-->
+# EML Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. 日本語運用と国際化前提
+ドキュメント、コード内コメント、テスト名、コミットメッセージは MUST 日本語で記述する。
+アプリケーション上の文言は MUST 日本語を基準に設計し、UI 文言は
+ハードコードではなく差し替え可能な構造で管理する。新規画面、エラー文言、補助説明は
+将来の多言語化で再設計を要しない形で実装する。理由: チーム内の認知負荷を下げつつ、
+利用者向け文言の拡張性を初期から確保するため。
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. TypeScript/React 命名規約と単一責務
+命名は MUST TypeScript および React のデファクト標準に従う。具体的には、
+React コンポーネント、型、インターフェース、列挙型、列挙値は `PascalCase`、
+関数、メソッド、プロパティ、変数、Hook は `camelCase` とし、Hook は
+`use` で始める。関数およびメソッドは MUST 小さく保ち、単一責務に集中させる。
+公開 API は MUST 目的、入力、出力、前提条件が分かるコメントで文書化する。
+マジックナンバーとマジックストリングは MUST 名前付き定数へ置き換える。
+一般に広く定着した ID、URL 等を除き略称は MUST NOT 使用する。循環的複雑度が
+高まった関数は MUST 分割または責務の再配置で解消する。理由: 読みやすさと変更容易性を
+長期的に維持するため。
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. テスト完全性第一（NON-NEGOTIABLE）
+すべての条件分岐は MUST ユニットテストで網羅する。テストは MUST AAA
+（Arrange-Act-Assert）パターンに従い、1 テスト 1 アサーションで 1 つの振る舞いのみを
+検証する。テストファイルは MUST プロダクトコードと同一ディレクトリに配置し、
+`*.ts` に対して `*.test.ts` を用いる。テストは MUST メソッド単位で整理し、
+記述的な日本語名を持ち、互いに独立し、実行順序に依存しない。外部依存は MUST モックし、
+ユニットテストの分離性を保つ。全体カバレッジは MUST 100% を維持し、
+未達の状態でのマージやコミット前通過は認めない。理由: 小規模アプリでも数式評価の誤りは
+直接的な機能不良となるため、仕様の取り違えを即座に検知できる体制が必要である。
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. 一貫した利用体験とアクセシビリティ
+UI パターン、操作語彙、画面遷移、フィードバック表現は MUST 全画面で統一する。
+対象デバイス間で表示情報の意味差を作ってはならず、レイアウト差があっても提供情報は MUST
+同一とする。ユーザー操作に対しては MUST 明確なフィードバックを返し、ローディング、
+成功、失敗、入力不正、操作不能理由を判別可能にする。ナビゲーションと操作フローは MUST
+直感的かつ予測可能であり、アクセシビリティは最低でも WCAG 2.1 AA を満たす。理由:
+計算結果の信頼性だけでなく、迷わず安全に操作できる体験が製品価値に直結するため。
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. 体感性能と実行時健全性
+初期表示と各種リソースのロード時間は MUST 1 秒未満を目標とし、通常操作中の描画は MUST
+60FPS を下回らないよう維持する。再計算、入力更新、履歴反映は体感遅延を最小化し、
+不要な再描画や過剰な state 更新を避ける。データ取得が発生する機能を追加する場合は MUST
+キャッシュやページネーションを含む効率的な取得戦略を設計する。イベント購読、タイマー、
+非同期処理、DOM 参照は MUST 解放漏れを防ぎ、メモリ使用量を監視および最適化する。
+理由: ブラウザ計算機は即時応答が前提であり、軽微な性能劣化でも体験品質を大きく損なうため。
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## 技術・実装標準
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+本プロジェクトの既定技術スタックは TypeScript、React、Tailwind CSS とする。
+設計と実装は MUST ブラウザ実行を前提に行い、計算ロジック、表示ロジック、入力制御を分離する。
+逆ポーランド記法の評価ロジックは UI から独立した純粋関数群として実装し、UI 層は状態表示と
+イベント仲介に集中させる。共通定数、表示文言、エラーメッセージ、キーボード操作定義は
+責務ごとに集中管理し、同値の値を複数箇所に重複定義してはならない。
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## 開発ワークフローと品質ゲート
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+`husky` を MUST 導入し、`pre-commit` フックで `biome check`、自動修正可能な項目の
+修正、テスト実行、カバレッジ 100% の確認を必須化する。設定無視、対象除外、しきい値の
+見かけ上の調整など、品質ゲートを偽装する行為は MUST NOT 行う。レビューでは MUST
+本憲章への適合を確認し、特に日本語運用、命名、テスト配置、アクセシビリティ、性能、
+ユーザー操作へのフィードバックの有無を検証する。実装計画、仕様、タスク分解は MUST
+これらのゲートを満たす作業単位へ落とし込む。
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+本憲章はプロジェクトの実装、レビュー、タスク分解、コミット運用に優先し、矛盾する慣行より
+上位に置かれる。改訂は変更理由、影響範囲、必要なテンプレート同期を明記したうえで行い、
+承認後に `Last Amended` を更新する。バージョンは Semantic Versioning に従い、
+原則の削除や互換性のない再定義は MAJOR、新原則や新たな必須規定の追加は MINOR、
+意味を変えない明確化は PATCH とする。すべてのレビューと計画作成では MUST
+本憲章への準拠を確認し、逸脱がある場合は `Complexity Tracking` など関連成果物に
+理由と代替案不採用理由を記録する。
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-04-14 | **Last Amended**: 2026-04-14

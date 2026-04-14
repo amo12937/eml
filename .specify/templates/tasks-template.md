@@ -8,7 +8,9 @@ description: "Task list template for feature implementation"
 **Input**: Design documents from `/specs/[###-feature-name]/`
 **Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
 
-**Tests**: The examples below include test tasks. Tests are OPTIONAL - only include them if explicitly requested in the feature specification.
+**Tests**: テストは必須です。すべての条件分岐に対するユニットテストを含め、
+AAA、1 テスト 1 アサーション、外部依存のモック、カバレッジ 100% を満たす
+タスクを必ず作成してください。
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 
@@ -20,10 +22,10 @@ description: "Task list template for feature implementation"
 
 ## Path Conventions
 
-- **Single project**: `src/`, `tests/` at repository root
+- **Single project**: `src/` 配下でプロダクトコードと `*.test.ts` を同一ディレクトリに配置
 - **Web app**: `backend/src/`, `frontend/src/`
 - **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+- パスは plan.md の構成に合わせて調整し、テストは対象コードの近傍へ配置する
 
 <!-- 
   ============================================================================
@@ -50,7 +52,8 @@ description: "Task list template for feature implementation"
 
 - [ ] T001 Create project structure per implementation plan
 - [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+- [ ] T003 [P] Configure `biome` and formatting tools
+- [ ] T004 Configure `husky` pre-commit to run `biome check` with auto-fix, tests, and coverage 100%
 
 ---
 
@@ -62,12 +65,11 @@ description: "Task list template for feature implementation"
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
+- [ ] T005 Define internationalized UI text management strategy and shared constants
+- [ ] T006 [P] Establish shared accessibility patterns and feedback components
+- [ ] T007 [P] Create pure domain logic modules and UI boundary interfaces
+- [ ] T008 Configure error handling and user-visible failure messaging
+- [ ] T009 Setup performance measurement approach for load time, rendering, and memory
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -79,21 +81,21 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 1 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 1 ⚠️
 
-> **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
+> **NOTE: 先にテストを書き、失敗を確認してから実装する**
 
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T010 [P] [US1] [path/to/file].test.ts に分岐網羅ユニットテストを追加する
+- [ ] T011 [P] [US1] UI フィードバックとアクセシビリティ要件のテストを追加する
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T016 [US1] Add validation and error handling
-- [ ] T017 [US1] Add logging for user story 1 operations
+- [ ] T012 [P] [US1] ドメインロジックを src/ 配下の対象ファイルに実装する
+- [ ] T013 [P] [US1] UI コンポーネントを React/Tailwind で実装する
+- [ ] T014 [US1] 入力検証と失敗時フィードバックを実装する
+- [ ] T015 [US1] 日本語文言を文言管理レイヤーへ統合する
+- [ ] T016 [US1] キーボード操作や支援技術向け属性を実装する
+- [ ] T017 [US1] 性能計測または不要再描画防止を反映する
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -105,17 +107,17 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 2 ⚠️
 
-- [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T018 [P] [US2] [path/to/file].test.ts に分岐網羅ユニットテストを追加する
+- [ ] T019 [P] [US2] UI 一貫性とアクセシビリティのテストを追加する
 
 ### Implementation for User Story 2
 
-- [ ] T020 [P] [US2] Create [Entity] model in src/models/[entity].py
-- [ ] T021 [US2] Implement [Service] in src/services/[service].py
-- [ ] T022 [US2] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T023 [US2] Integrate with User Story 1 components (if needed)
+- [ ] T020 [P] [US2] 必要なドメインロジックを対象ファイルへ実装する
+- [ ] T021 [US2] 必要な UI または状態管理を対象ファイルへ実装する
+- [ ] T022 [US2] 成功・失敗・ローディングのフィードバックを実装する
+- [ ] T023 [US2] 既存ストーリーとの一貫性を保ちながら統合する
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -127,16 +129,16 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 3 ⚠️
 
-- [ ] T024 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T024 [P] [US3] [path/to/file].test.ts に分岐網羅ユニットテストを追加する
+- [ ] T025 [P] [US3] パフォーマンスやメモリ健全性に関する検証を追加する
 
 ### Implementation for User Story 3
 
-- [ ] T026 [P] [US3] Create [Entity] model in src/models/[entity].py
-- [ ] T027 [US3] Implement [Service] in src/services/[service].py
-- [ ] T028 [US3] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T026 [P] [US3] 必要なドメインロジックを対象ファイルへ実装する
+- [ ] T027 [US3] 必要な UI または状態管理を対象ファイルへ実装する
+- [ ] T028 [US3] 性能とアクセシビリティを満たす形で機能を統合する
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -153,8 +155,8 @@ Examples of foundational tasks (adjust based on your project):
 - [ ] TXXX [P] Documentation updates in docs/
 - [ ] TXXX Code cleanup and refactoring
 - [ ] TXXX Performance optimization across all stories
-- [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
-- [ ] TXXX Security hardening
+- [ ] TXXX [P] カバレッジ 100% を満たすための不足テスト追加
+- [ ] TXXX `husky` pre-commit と `biome check` の最終確認
 - [ ] TXXX Run quickstart.md validation
 
 ---
@@ -178,9 +180,9 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Within Each User Story
 
-- Tests (if included) MUST be written and FAIL before implementation
-- Models before services
-- Services before endpoints
+- Tests MUST be written and FAIL before implementation
+- Domain logic before UI wiring
+- Shared constants and messages before per-screen duplication
 - Core implementation before integration
 - Story complete before moving to next priority
 
@@ -198,13 +200,13 @@ Examples of foundational tasks (adjust based on your project):
 ## Parallel Example: User Story 1
 
 ```bash
-# Launch all tests for User Story 1 together (if tests requested):
-Task: "Contract test for [endpoint] in tests/contract/test_[name].py"
-Task: "Integration test for [user journey] in tests/integration/test_[name].py"
+# Launch all tests for User Story 1 together:
+Task: "[path/to/file].test.ts に分岐網羅ユニットテストを追加する"
+Task: "UI フィードバックとアクセシビリティ要件のテストを追加する"
 
-# Launch all models for User Story 1 together:
-Task: "Create [Entity1] model in src/models/[entity1].py"
-Task: "Create [Entity2] model in src/models/[entity2].py"
+# Launch independent implementation tasks for User Story 1 together:
+Task: "ドメインロジックを src/ 配下の対象ファイルに実装する"
+Task: "UI コンポーネントを React/Tailwind で実装する"
 ```
 
 ---
@@ -246,6 +248,8 @@ With multiple developers:
 - [Story] label maps task to specific user story for traceability
 - Each user story should be independently completable and testable
 - Verify tests fail before implementing
+- テスト名、コメント、コミットメッセージは日本語で記述する
+- すべての対象コードは同一ディレクトリ配置の `*.test.ts` で検証する
 - Commit after each task or logical group
 - Stop at any checkpoint to validate story independently
 - Avoid: vague tasks, same file conflicts, cross-story dependencies that break independence

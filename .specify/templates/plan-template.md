@@ -31,7 +31,15 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- すべてのドキュメント、コード内コメント、テスト名、コミットメッセージを日本語で運用する計画か。
+- UI 文言を差し替え可能な構造で管理し、多言語化を阻害しない設計か。
+- TypeScript/React の命名規約を適用し、単一責務・公開 API コメント・定数化方針が定義されているか。
+- 条件分岐を含むロジックに対して、同一ディレクトリ配置の `*.test.ts` を前提に
+  AAA、1 テスト 1 アサーション、外部依存モック、カバレッジ 100% を満たす計画か。
+- WCAG 2.1 AA、統一 UI パターン、明確な操作フィードバックを検証対象としているか。
+- 初期表示 1 秒未満、通常操作 60FPS 維持、メモリリーク防止策を検証対象としているか。
+- `husky` の `pre-commit` で `biome check` 自動修正、テスト通過、カバレッジ 100% を
+  強制するタスクが含まれているか。
 
 ## Project Structure
 
